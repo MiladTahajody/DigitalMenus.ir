@@ -1,6 +1,43 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<script>
+        (function() {
+            document.addEventListener("contextmenu", function(e) {
+                e.preventDefault();
+            });
+            document.addEventListener("keydown", function(e) {
+                const key = e.key;
+                const ctrl = e.ctrlKey || e.metaKey;
+                const shift = e.shiftKey;
+                if (ctrl && key === "u") {
+                    e.preventDefault();
+                    return;
+                }
+                if (key === "F12") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "I") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "J") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "C") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && key === "s") {
+                    e.preventDefault();
+                    return;
+                }
+            });
+        })();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ماهی حلوا سفید | آماده‌سازی به انتخاب شما</title>
