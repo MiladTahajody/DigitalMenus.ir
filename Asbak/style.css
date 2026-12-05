@@ -11,7 +11,7 @@ h1,h2,h3{line-height:1.5}
 .card{border:1px solid var(--bd);padding:28px}
 .card-bg{background:var(--bg);padding:20px}
 .top{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start}
-.info .hero{width:100%;aspect-ratio:4/3;object-fit:contain}
+.info .hero{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .info h1{font-size:28px;margin:12px 0 4px}
 .sub{color:var(--mu);margin-bottom:10px}
 .meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px}
