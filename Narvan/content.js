@@ -1,15 +1,12 @@
-// مدیریت نام، اطلاعات کافه، دسته‌ها و محصولات در این فایل انجام می‌شود.
-// زبان انگلیسی اختیاری است: برای حذف کامل آن، کلیدهای en را از داده‌ها پاک کنید.
-// برای دریافت محتوا از Google Sheets، نشانی Apps Script را در sheetEndpoint قرار دهید.
 window.CAFE_CONTENT = {
-  sheetEndpoint: "", // Sample: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
+  sheetEndpoint: "",
 
   brand: {
     name: { fa: "کافه نارون", en: "NARVAN CAFÉ" },
     tagline: { fa: "قهوه‌ای برای مکث", en: "A little pause, well brewed." },
-    logo: "assets/logo.svg", // Logo.SVG
+    logo: "assets/logo.svg",
     telegramUrl: "https://t.me/milad_tahajody",
-    phone: "+989125708694", // Cafe PhoneNumber
+    phone: "+989125708694",
     hours: { fa: "هر روز · ۸ صبح تا ۱۱ شب", en: "Daily · 8 am to 11 pm" }
   },
 
@@ -20,8 +17,8 @@ window.CAFE_CONTENT = {
   },
 
   socials: [
-    { platform: "instagram", label: { fa: "اینستاگرام", en: "Instagram" }, url: "https://instagram.com/yourcafe" },
-    { platform: "whatsapp", label: { fa: "واتساپ", en: "WhatsApp" }, url: "https://wa.me/989121234567" }
+    { platform: "instagram", label: { fa: "اینستاگرام", en: "Instagram" }, url: "https://instagram.com/milad_tahajody" },
+    { platform: "whatsapp", label: { fa: "واتساپ", en: "WhatsApp" }, url: "https://wa.link/mvhs6i" }
   ],
 
   categories: [
