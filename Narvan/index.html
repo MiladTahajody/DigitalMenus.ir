@@ -12,6 +12,42 @@
   <link rel="stylesheet" href="styles.css">
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script>
+        (function() {
+            document.addEventListener("contextmenu", function(e) {
+                e.preventDefault();
+            });
+            document.addEventListener("keydown", function(e) {
+                const key = e.key;
+                const ctrl = e.ctrlKey || e.metaKey;
+                const shift = e.shiftKey;
+                if (ctrl && key === "u") {
+                    e.preventDefault();
+                    return;
+                }
+                if (key === "F12") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "I") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "J") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && shift && key === "C") {
+                    e.preventDefault();
+                    return;
+                }
+                if (ctrl && key === "s") {
+                    e.preventDefault();
+                    return;
+                }
+            });
+        })();
+    </script>
 </head>
 <body>
   <div class="app-shell">
