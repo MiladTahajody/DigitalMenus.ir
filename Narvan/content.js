@@ -11,8 +11,8 @@ window.CAFE_CONTENT = {
   },
 
   address: {
-    line: { fa: "تهران، خیابان ولیعصر، نشانی نمونه", en: "Sample address, Valiasr Street, Tehran" },
-    coordinates: { lat: 35.7219, lng: 51.3347 }, // Google Map Location
+    line: { fa: "تهران، میدان نیاوران", en: "Niavaran Square, Tehran" },
+    coordinates: { lat: 35.810902, lng: 51.470345 },
     mapZoom: 16
   },
 
