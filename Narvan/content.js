@@ -2,20 +2,20 @@
 // زبان انگلیسی اختیاری است: برای حذف کامل آن، کلیدهای en را از داده‌ها پاک کنید.
 // برای دریافت محتوا از Google Sheets، نشانی Apps Script را در sheetEndpoint قرار دهید.
 window.CAFE_CONTENT = {
-  sheetEndpoint: "", // نمونه: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
+  sheetEndpoint: "", // Sample: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 
   brand: {
     name: { fa: "کافه نارون", en: "NARVAN CAFÉ" },
     tagline: { fa: "قهوه‌ای برای مکث", en: "A little pause, well brewed." },
-    logo: "assets/logo.svg", // مسیر فایل لوگوی SVG را جایگزین کنید.
+    logo: "assets/logo.svg", // Logo.SVG
     telegramUrl: "https://t.me/milad_tahajody",
-    phone: "+982100000000", // شماره نمونه؛ با شماره کافه عوض شود.
+    phone: "+989125708694", // Cafe PhoneNumber
     hours: { fa: "هر روز · ۸ صبح تا ۱۱ شب", en: "Daily · 8 am to 11 pm" }
   },
 
   address: {
     line: { fa: "تهران، خیابان ولیعصر، نشانی نمونه", en: "Sample address, Valiasr Street, Tehran" },
-    coordinates: { lat: 35.7219, lng: 51.3347 }, // مختصات نمونه؛ موقعیت کافه را وارد کنید.
+    coordinates: { lat: 35.7219, lng: 51.3347 }, // Google Map Location
     mapZoom: 16
   },
 
