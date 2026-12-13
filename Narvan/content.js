@@ -1,21 +1,18 @@
-// مدیریت نام، اطلاعات کافه، دسته‌ها و محصولات در این فایل انجام می‌شود.
-// زبان انگلیسی اختیاری است: برای حذف کامل آن، کلیدهای en را از داده‌ها پاک کنید.
-// برای دریافت محتوا از Google Sheets، نشانی Apps Script را در sheetEndpoint قرار دهید.
 window.CAFE_CONTENT = {
-  sheetEndpoint: "", // نمونه: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
+  sheetEndpoint: "",
 
   brand: {
     name: { fa: "کافه نارون", en: "NARVAN CAFÉ" },
     tagline: { fa: "قهوه‌ای برای مکث", en: "A little pause, well brewed." },
-    logo: "assets/logo.svg", // مسیر فایل لوگوی SVG را جایگزین کنید.
+    logo: "assets/logo.svg", 
     telegramUrl: "https://t.me/milad_tahajody",
-    phone: "+989125708694", // شماره نمونه؛ با شماره کافه عوض شود.
+    phone: "+989125708694", 
     hours: { fa: "هر روز ۸ صبح تا ۱۱ شب", en: "Daily 8 am to 11 pm" }
   },
 
   address: {
     line: { fa: "تهران، میدان نیاوران", en: "Niavaran Square, Tehran" },
-    coordinates: { lat: 35.810902, lng: 51.470345 }, // مختصات نمونه؛ موقعیت کافه را وارد کنید.
+    coordinates: { lat: 35.810902, lng: 51.470345 }, 
     mapZoom: 16
   },
 
