@@ -1,3 +1,4 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
 const PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -12,7 +13,7 @@ const COPY = {
     noResult: "چیزی با این نام پیدا نشد.", add: "افزودن", address: "منتظرت هستیم",
     addressIntro: "برای یک فنجان خوب، مسیر کوتاهی بیا.", mapLabel: "برای مسیریابی بزن",
     openDirections: "مسیریابی با نقشه", contact: "یک قرار خوب با قهوه",
-    contactIntro: "روزت را با یک فنجان تازه خوش‌عطرتر کن.", call: "تماس با کافه",
+    contactIntro: "روزت را با یک فنجان قهوه خوش‌ عطرتر کن.", call: "تماس با کافه",
     hours: "ساعت کاری", socials: "همراه ما باش", order: "سفارش تو",
     orderIntro: "هر چیزی که برای میزت انتخاب کرده‌ای.", empty: "هنوز چیزی انتخاب نکرده‌ای.",
     emptyHint: "از منو یک نوشیدنی یا خوراکی اضافه کن.", clear: "پاک کردن همه",
@@ -30,7 +31,7 @@ const COPY = {
     noResult: "No items found.", add: "Add", address: "Come on in",
     addressIntro: "A good cup is just around the corner.", mapLabel: "Tap to open directions",
     openDirections: "Open directions", contact: "Coffee makes a good meeting",
-    contactIntro: "Make the day a little brighter, one cup at a time.", call: "Call the café",
+    contactIntro: "Make the day brighter, one cup at a time.", call: "Call the café",
     hours: "Opening hours", socials: "Find us online", order: "Your order",
     orderIntro: "Everything you have picked for your table.", empty: "Nothing here just yet.",
     emptyHint: "Add a drink or something to eat from the menu.", clear: "Clear all",

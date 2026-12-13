@@ -102,12 +102,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   justify-content: center;
   padding: 14px 22px 24px;
   color: #9b8977;
-  font-size: 10px;
+  font-size: 14px;
 }
 .designer-credit a {
   padding: 5px 10px;
   border-radius: 999px;
   transition: color .18s, background .18s;
+  font-size: 14px;
 }
 .designer-credit a:hover { color: var(--coffee); background: #eee5d9; }
 .view-root { outline: none; }
