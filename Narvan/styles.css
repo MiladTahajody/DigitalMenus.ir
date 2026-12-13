@@ -122,13 +122,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .eyebrow {
   margin: 0 0 7px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: .02em;
 }
 .page-heading h2 {
   margin: 0;
-  font-size: clamp(29px, 8vw, 38px);
+  font-size: clamp(32px, 8vw, 38px);
   letter-spacing: -.055em;
   line-height: 1.25;
   font-weight: 780;
@@ -137,7 +137,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .section-lead {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .menu-heading {
@@ -275,7 +275,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 999px;
   background: rgb(255 252 246 / 58%);
   color: #746454;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   text-align: center;
   transition: background .2s, color .2s, border-color .2s;
@@ -317,7 +317,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .category-heading p {
   margin: 2px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
 }
 .category-count {
@@ -325,7 +325,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 9px;
   background: #eee6da;
   color: #8b7967;
-  font: 500 10px Outfit, sans-serif;
+  font: 500 12px Outfit, sans-serif;
   direction: ltr;
 }
 .item-list { display: flex; flex-direction: column; }
@@ -816,64 +816,64 @@ html[dir="ltr"] .call-button strong { direction: ltr; }
   .search-icon, .search-icon svg { width: 22px; height: 22px; }
   .search-clear { width: 36px; height: 36px; min-width: 36px; min-height: 36px; flex-basis: 36px; }
   .search-clear svg { width: 17px; height: 17px; }
-  .category-chip { min-height: 40px; padding: 8px 15px; font-size: 12px; }
+  .category-chip { min-height: 40px; padding: 8px 15px; font-size: 16px; }
   .category-section { margin-top: 17px; padding: 19px 15px 10px; }
-  .category-heading h3 { font-size: 18px; }
-  .category-heading p { font-size: 11px; }
-  .category-count { font-size: 11px; }
+  .category-heading h3 { font-size: 20px; }
+  .category-heading p { font-size: 14px; }
+  .category-count { font-size: 14px; }
   .menu-item { min-height: 112px; padding-block: 16px; }
-  .item-copy h4 { font-size: 15px; }
-  .item-copy p { font-size: 12px; }
-  .item-price { font-size: 13px; }
-  .currency { font-size: 10px; }
-  .add-button { min-width: 80px; min-height: 42px; font-size: 11px; }
+  .item-copy h4 { font-size: 16px; }
+  .item-copy p { font-size: 14px; }
+  .item-price { font-size: 14px; }
+  .currency { font-size: 12px; }
+  .add-button { min-width: 80px; min-height: 42px; font-size: 14px; }
   .add-button svg, .quantity-control svg { width: 17px; height: 17px; }
   .quantity-control { height: 42px; gap: 9px; }
   .quantity-control button { width: 31px; height: 32px; font-size: 20px; }
-  .quantity-control span { min-width: 18px; font-size: 12px; }
-  .menu-footnote { font-size: 11px; }
-  .empty-search p { font-size: 13px; }
+  .quantity-control span { min-width: 18px; font-size: 14px; }
+  .menu-footnote { font-size: 12px; }
+  .empty-search p { font-size: 14px; }
   .bottom-nav { min-height: 74px; }
   .nav-icon, .nav-icon svg { width: 25px; height: 25px; }
   .nav-item.is-active .nav-icon { width: 34px; height: 31px; }
   .nav-item.is-active .nav-icon svg { width: 20px; height: 20px; }
-  .nav-label { font-size: 11px; }
-  .cart-badge { min-width: 19px; height: 19px; font-size: 10px; }
+  .nav-label { font-size: 14px; }
+  .cart-badge { min-width: 19px; height: 19px; font-size: 12px; }
   .map-card { height: clamp(225px, 64vw, 310px); }
   .map-overlay { font-size: 12px; }
   .map-pin { width: 34px; height: 34px; }
-  .map-pin svg { width: 19px; height: 19px; }
-  .map-coordinates { font-size: 10px; }
+  .map-pin svg { width: 19px; height: 20px; }
+  .map-coordinates { font-size: 16px; }
   .address-card { gap: 14px; padding: 16px; }
   .address-icon, .detail-icon { width: 42px; height: 42px; }
   .address-icon svg, .detail-icon svg { width: 21px; height: 21px; }
   .address-copy small, .detail-row small { font-size: 11px; }
   .address-copy strong, .detail-row strong { font-size: 14px; }
-  .sample-note { font-size: 10px; }
-  .primary-button { min-height: 54px; font-size: 13px; }
-  .contact-logo-wrap { width: 114px; height: 114px; }
+  .sample-note { font-size: 12px; }
+  .primary-button { min-height: 54px; font-size: 16px; }
+  .contact-logo-wrap { width: 118px; height: 118px; }
   .contact-logo-wrap img { width: 88px; height: 88px; }
-  .contact-brand h2 { font-size: 30px; }
-  .contact-tagline, .contact-divider { font-size: 13px; }
+  .contact-brand h2 { font-size: 32px; }
+  .contact-tagline, .contact-divider { font-size: 14px; }
   .call-button strong { font-size: 12px; }
-  .social-link { min-height: 48px; font-size: 11px; }
-  .social-icon { width: 32px; height: 32px; }
-  .social-icon svg { width: 19px; height: 19px; }
-  .text-button { font-size: 12px; }
+  .social-link { min-height: 48px; font-size: 14px; }
+  .social-icon { width: 36px; height: 36px; }
+  .social-icon svg { width: 24px; height: 24px; }
+  .text-button { font-size: 14px; }
   .order-item { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 11px; padding: 14px; }
   .order-item-icon { width: 42px; height: 42px; }
-  .order-item-copy h3 { font-size: 14px; }
-  .order-item-copy p { font-size: 11px; }
-  .order-item-sum { font-size: 12px; }
+  .order-item-copy h3 { font-size: 16px; }
+  .order-item-copy p { font-size: 14px; }
+  .order-item-sum { font-size: 14px; }
   .order-quantity { height: 34px; }
-  .order-quantity button { width: 28px; height: 29px; font-size: 17px; }
-  .order-quantity span { font-size: 11px; }
-  .summary-label { font-size: 13px; }
-  .summary-label small { font-size: 11px; }
-  .summary-total { font-size: 19px; }
-  .order-note { font-size: 10px; }
-  .empty-order p { font-size: 12px; }
-  .toast { font-size: 12px; }
+  .order-quantity button { width: 28px; height: 29px; font-size: 18px; }
+  .order-quantity span { font-size: 12px; }
+  .summary-label { font-size: 14px; }
+  .summary-label small { font-size: 12px; }
+  .summary-total { font-size: 20px; }
+  .order-note { font-size: 16px; }
+  .empty-order p { font-size: 14px; }
+  .toast { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
