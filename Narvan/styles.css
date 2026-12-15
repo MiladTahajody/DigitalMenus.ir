@@ -23,7 +23,8 @@
   --line: #e7dfd3;
   --sage: #e7ebe1;
   --shadow: 0 12px 40px rgb(61 45 32 / 6%);
-  font-family: Vazirmatn, Outfit, sans-serif;
+  --app-font: Vazirmatn, Outfit, sans-serif;
+  font-family: var(--app-font);
   color: var(--ink);
   background: var(--cream);
   font-synthesis: none;
@@ -43,7 +44,7 @@ body {
     radial-gradient(ellipse at 91% 2%, rgb(196 165 129 / 13%), transparent 36rem),
     var(--cream);
   color: var(--ink);
-  font-family: Vazirmatn, Outfit, sans-serif;
+  font-family: var(--app-font);
 }
 button, input, a { font: inherit; }
 button { color: inherit; }
@@ -164,7 +165,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: rgb(255 252 246 / 68%);
   color: var(--coffee);
   box-shadow: 0 4px 14px rgb(61 45 32 / 7%);
-  font: 650 13px Outfit, Vazirmatn, sans-serif;
+  font: 650 13px var(--app-font);
   white-space: nowrap;
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
@@ -327,7 +328,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 9px;
   background: #eee6da;
   color: #8b7967;
-  font: 500 12px Outfit, sans-serif;
+  font: 500 12px var(--app-font);
   direction: ltr;
 }
 .item-list { display: flex; flex-direction: column; }
@@ -414,7 +415,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 8px;
   background: #f2eade;
   color: var(--coffee);
-  font: 600 18px/1 Outfit, Vazirmatn, sans-serif;
+  font: 600 18px/1 var(--app-font);
   line-height: 1;
   text-align: center;
   cursor: pointer;
@@ -439,7 +440,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--muted);
   text-align: center;
 }
-.empty-search span { color: #b39e85; font: 35px Outfit, sans-serif; }
+.empty-search span { color: #b39e85; font: 35px var(--app-font); }
 .empty-search p { font-size: 12px; }
 
 .bottom-nav {
@@ -520,7 +521,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 99px;
   background: #d7b48e;
   color: #30271f;
-  font: 700 9px/1 Outfit, Vazirmatn, sans-serif;
+  font: 700 9px/1 var(--app-font);
 }
 .cart-badge[hidden] { display: none; }
 .badge-pop { animation: badge-pop .35s ease-out; }
@@ -578,7 +579,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 8px;
   background: rgb(255 252 246 / 76%);
   color: #7d7568;
-  font: 9px Outfit, sans-serif;
+  font: 9px var(--app-font);
   letter-spacing: .04em;
   direction: ltr;
 }
@@ -772,7 +773,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .flight-order-pill { display: none; }
 }
 
-html[dir="ltr"] body { font-family: Outfit, Vazirmatn, sans-serif; }
+html[dir="ltr"] { --app-font: Outfit, Vazirmatn, sans-serif; }
 html[dir="ltr"] .brand-copy h1, html[dir="ltr"] .page-heading h2,
 html[dir="ltr"] .category-heading h3, html[dir="ltr"] .item-copy h4,
 html[dir="ltr"] .contact-brand h2 { letter-spacing: -.045em; }
