@@ -1,3 +1,5 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -48,10 +50,9 @@ const COPY = {
 const ICON = {
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   coffee: '<svg viewBox="0 0 24 24"><path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M17 11h1a2.5 2.5 0 1 1 0 5h-2M8 5c0-1 1-1 1-2M12 5c0-1 1-1 1-2"/></svg>',
+  call: '<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02l-2.2 2.21Z"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.4.8-.4l.5 1.2c.1.2 0 .4-.2.6l-.4.4c.5 1 1.3 1.8 2.4 2.3l.4-.5c.2-.2.4-.3.6-.2l1.2.6c.2.1.3.2.2.5-.2.8-.8 1.2-1.6 1.2-2.1-.1-4.8-2.5-5.2-4.5-.1-.6.3-1 .7-1.2Z"/></svg>',
   arrow: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>'
 };
 const $ = function (selector, parent) { return (parent || document).querySelector(selector); };
@@ -116,7 +117,7 @@ function render() {
   $("#brand-logo").src = content.brand && content.brand.logo || "assets/logo.svg";
   $("#brand-logo").alt = t(content.brand && content.brand.name) || "نشان کافه";
   document.title = ($("#brand-name").textContent || "کافه") + " · " + c("menu");
-  $("#header-mark").textContent = language === "fa" ? "از سال ۲۰۲۴" : "Since 2024";
+  $("#header-mark").textContent = language === "fa" ? "از سال ۱۴۰۳" : "Since 2024";
   $("#header-mark").dir = language === "fa" ? "rtl" : "ltr";
   const designer = $("#designer-credit");
   designer.innerHTML = '<a href="' + esc(content.brand && content.brand.telegramUrl || "https://t.me/milad_tahajody") +
@@ -191,7 +192,7 @@ function renderResults() {
     return '<section class="category-section" id="category-' + esc(cat.id) + '" aria-labelledby="heading-' + esc(cat.id) +
       '"><div class="category-heading"><div><h3 id="heading-' + esc(cat.id) + '">' + esc(t(cat.name)) + "</h3>" +
       (t(cat.description) ? "<p>" + esc(t(cat.description)) + "</p>" : "") +
-      '</div><span class="category-count">' + String(group.visible.length).padStart(2, "0") + "</span></div>" +
+      '</div><span class="category-count">' + group.visible.length.toLocaleString(language === "fa" ? "fa-IR" : "en-US", { minimumIntegerDigits: 2, useGrouping: false }) + "</span></div>" +
       '<div class="item-list">' + group.visible.map(menuItem).join("") + "</div></section>";
   }).join("");
   syncCategoryChips(false);
@@ -321,7 +322,9 @@ function renderContact() {
   const socialHtml = socials.map(function (social) {
     return '<a class="social-link" href="' + esc(social.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(t(social.label) || social.platform) + '"><span class="social-icon">' +
-      (ICON[social.platform] || ICON.arrow) + "</span><span>" + esc(t(social.label) || social.platform) + "</span>" + ICON.arrow + "</a>";
+      (social.platform === "instagram" || social.platform === "whatsapp"
+        ? '<img src="assets/' + esc(social.platform) + '.svg" alt="" aria-hidden="true">'
+        : (ICON[social.platform] || ICON.arrow)) + "</span><span>" + esc(t(social.label) || social.platform) + "</span>" + ICON.arrow + "</a>";
   }).join("");
   $("#view-root").innerHTML = '<section class="page-section contact-page" aria-labelledby="page-title"><div class="contact-brand">' +
     '<span class="contact-logo-wrap"><img src="' + esc(brand.logo || "assets/logo.svg") + '" alt="' + esc(t(brand.name)) +
@@ -333,7 +336,7 @@ function renderContact() {
     '</strong></span></div><div class="detail-row"><span class="detail-icon">' + ICON.pin + '</span><span><small>' +
     (language === "fa" ? "آدرس" : "Address") + '</small><strong>' + esc(t(content.address && content.address.line)) +
     '</strong></span></div></div><a class="primary-button call-button" href="tel:' + esc(phone) + '">' +
-    ICON.coffee + "<span>" + esc(c("call")) + '</span><strong dir="ltr">' + esc(phone) + "</strong></a>" +
+    ICON.call + "<span>" + esc(c("call")) + "</span></a>" +
     (socialHtml ? '<div class="social-block"><p class="eyebrow">' + esc(c("socials")) +
       '</p><div class="social-links">' + socialHtml + "</div></div>" : "") + "</section>";
 }

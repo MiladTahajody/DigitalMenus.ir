@@ -109,8 +109,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 999px;
   transition: color .18s, background .18s;
   font-size: 14px;
+  color: var(--coffee); background: #eee5d9;
 }
-.designer-credit a:hover { color: var(--coffee); background: #eee5d9; }
+.designer-credit a:hover { color: var(--coffee); background: #e6d7c7; }
 .view-root { outline: none; }
 .page-section { padding: 20px 22px 34px; }
 .page-heading {
@@ -647,8 +648,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .detail-row { display: flex; align-items: center; gap: 11px; padding: 5px 2px; }
 .detail-row + .detail-row { padding-top: 12px; border-top: 1px solid #eee8df; }
 .detail-row > span:last-child { min-width: 0; display: grid; gap: 2px; }
-.call-button { justify-content: flex-start; margin-top: 14px; padding: 0 16px; }
-.call-button strong { margin-inline-start: auto; font: 500 11px Outfit, sans-serif; opacity: .8; }
+.call-button { justify-content: center; margin-top: 14px; padding: 0 16px; }
 .social-block { margin-top: 23px; }
 .social-block > .eyebrow { margin-bottom: 9px; }
 .social-links { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -667,6 +667,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .social-link > svg { width: 14px; height: 14px; margin-inline-start: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .social-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 10px; background: #efe5d8; }
 .social-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.social-icon img { display: block; width: 17px; height: 17px; object-fit: contain; }
 
 .order-page .page-heading { align-items: flex-end; }
 .clear-button { margin-bottom: 4px; color: #a66e54 !important; }
@@ -860,6 +861,7 @@ html[dir="ltr"] .call-button strong { direction: ltr; }
   .social-link { min-height: 48px; font-size: 14px; }
   .social-icon { width: 36px; height: 36px; }
   .social-icon svg { width: 24px; height: 24px; }
+  .social-icon img { width: 24px; height: 24px; }
   .text-button { font-size: 14px; }
   .order-item { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 11px; padding: 14px; }
   .order-item-icon { width: 42px; height: 42px; }
