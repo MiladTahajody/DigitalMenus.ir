@@ -8,7 +8,7 @@ Object.entries(PALETTE).forEach(function (entry) {
 
 const COPY = {
   fa: {
-    menu: "منوی کافه", menuIntro: "با خیال راحت انتخاب کن.", search: "جست‌وجو در منو",
+    menu: "منوی دیجیتال", menuIntro: "با خیال راحت انتخاب کن.", search: "جست‌وجو در منو",
     noResult: "چیزی با این نام پیدا نشد.", add: "افزودن", address: "منتظرت هستیم",
     addressIntro: "برای یک فنجان خوب، مسیر کوتاهی بیا.", mapLabel: "برای مسیریابی بزن",
     openDirections: "مسیریابی با نقشه", contact: "یک قرار خوب با قهوه",
@@ -26,7 +26,7 @@ const COPY = {
     mapTitle: "نقشه موقعیت کافه", categoriesLabel: "دسته‌بندی منو"
   },
   en: {
-    menu: "The menu", menuIntro: "Take your time. Find your favourite.", search: "Search the menu",
+    menu: "Digital Menu", menuIntro: "Take your time. Find your favourite.", search: "Search the menu",
     noResult: "No items found.", add: "Add", address: "Come on in",
     addressIntro: "A good cup is just around the corner.", mapLabel: "Tap to open directions",
     openDirections: "Open directions", contact: "Coffee makes a good meeting",
