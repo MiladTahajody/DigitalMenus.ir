@@ -1,3 +1,5 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -303,8 +305,7 @@ function renderAddress() {
     '</p><h2 id="page-title">' + esc(c("address")) + '<span class="heading-dot">.</span></h2><p class="section-lead">' +
     esc(c("addressIntro")) + '</p></div></div><a class="map-card" href="' + esc(directions) + '" aria-label="' +
     esc(c("openDirections")) + '"><iframe src="' + esc(map) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + esc(c("mapTitle")) + '" tabindex="-1"></iframe>' +
-    '<span class="map-overlay"><span class="map-pin">' + ICON.pin + '</span><span>' + esc(c("mapLabel")) +
-    '</span><span class="map-open">' + ICON.arrow + '</span></span><span class="map-coordinates">' +
+    '<span class="map-coordinates">' +
     (hasCoords ? Number(coords.lat).toFixed(4) + "° N · " + Number(coords.lng).toFixed(4) + "° E" : "CAFÉ LOCATION") +
     '</span></a><a class="address-card" href="' + esc(directions) + '"><span class="address-icon">' + ICON.pin +
     '</span><span class="address-copy"><small>' + (language === "fa" ? "نشانی کافه" : "Café address") +
