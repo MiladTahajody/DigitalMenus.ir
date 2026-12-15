@@ -1,3 +1,5 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -356,7 +358,7 @@ function renderOrder() {
     ICON.arrow + "<span>" + esc(c("saveImage")) + '</span></button><p class="order-note">' + esc(c("note")) + "</p>";
   const empty = '<div class="empty-order"><span class="empty-cup">' + ICON.coffee + '</span><h3>' +
     esc(c("empty")) + '</h3><p>' + esc(c("emptyHint")) +
-    '</p><button class="text-button" type="button" data-menu>' + (language === "fa" ? "رفتن به منو ←" : "Back to menu →") + "</button></div>";
+    '</p><button class="text-button" type="button" data-menu>' + (language === "fa" ? "→ رفتن به منو" : "← Back to menu") + "</button></div>";
   $("#view-root").innerHTML = '<section class="page-section order-page" aria-labelledby="page-title"><div class="page-heading"><div>' +
     '<p class="eyebrow">' + (language === "fa" ? "یک نگاه آخر" : "One last look") + '</p><h2 id="page-title">' +
     esc(c("order")) + '<span class="heading-dot">.</span></h2><p class="section-lead">' + esc(c("orderIntro")) +
