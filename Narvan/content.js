@@ -1,18 +1,21 @@
+// مدیریت نام، اطلاعات کافه، دسته‌ها و محصولات در این فایل انجام می‌شود.
+// زبان انگلیسی اختیاری است: برای حذف کامل آن، کلیدهای en را از داده‌ها پاک کنید.
+// برای دریافت محتوا از Google Sheets، نشانی Apps Script را در sheetEndpoint قرار دهید.
 window.CAFE_CONTENT = {
-  sheetEndpoint: "", 
+  sheetEndpoint: "", // نمونه: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 
   brand: {
     name: { fa: "کافه نارون", en: "NARVAN CAFÉ" },
     tagline: { fa: "قهوه‌ای برای مکث", en: "A little pause, well brewed." },
-    logo: "assets/logo.svg", 
+    logo: "assets/logo.svg", // مسیر فایل لوگوی SVG را جایگزین کنید.
     telegramUrl: "https://t.me/milad_tahajody",
-    phone: "+989125708694", 
+    phone: "+989125708694", // شماره نمونه؛ با شماره کافه عوض شود.
     hours: { fa: "هر روز ۸ صبح تا ۱۱ شب", en: "Daily 8 am to 11 pm" }
   },
 
   address: {
     line: { fa: "تهران، میدان نیاوران", en: "Niavaran Square, Tehran" },
-    coordinates: { lat: 35.810902, lng: 51.470345 }, 
+    coordinates: { lat: 35.810902, lng: 51.470345 }, // مختصات نمونه؛ موقعیت کافه را وارد کنید.
     mapZoom: 16
   },
 
@@ -24,6 +27,7 @@ window.CAFE_CONTENT = {
   categories: [
     {
       id: "espresso",
+      icon: "assets/category-icons/espresso.svg",
       name: { fa: "قهوه‌های اسپرسو", en: "Espresso bar" },
       description: { fa: "از دانه تا فنجان، با دقت دم‌آوری می‌شود.", en: "Carefully pulled, cup by cup." },
       items: [
@@ -35,6 +39,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "milk-coffee",
+      icon: "assets/category-icons/milk-coffee.svg",
       name: { fa: "قهوه‌های شیری", en: "Coffee & milk" },
       description: { fa: "ترکیب اسپرسو با شیر تازه و بافت ابریشمی.", en: "Espresso balanced with fresh, silky milk." },
       items: [
@@ -46,6 +51,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "brew",
+      icon: "assets/category-icons/brew.svg",
       name: { fa: "قهوه‌های دمی", en: "Slow coffee" },
       description: { fa: "برای وقتی که می‌خواهی طعم دانه را آرام‌تر بشناسی.", en: "Take your time with the character of each bean." },
       items: [
@@ -57,6 +63,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "tea",
+      icon: "assets/category-icons/tea.svg",
       name: { fa: "چای و دمنوش", en: "Tea & infusions" },
       description: { fa: "فنجانی گرم، با عطر گیاهان و برگ‌های تازه.", en: "A warm cup of leaves, herbs and quiet." },
       items: [
@@ -68,6 +75,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "cold-drinks",
+      icon: "assets/category-icons/cold-drinks.svg",
       name: { fa: "نوشیدنی‌های خنک", en: "Cold drinks" },
       description: { fa: "خنک و تازه؛ برای روزهای آفتابی.", en: "Fresh and chilled for brighter days." },
       items: [
@@ -79,6 +87,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "breakfast",
+      icon: "assets/category-icons/breakfast.svg",
       name: { fa: "صبحانه و میان‌وعده", en: "Breakfast & light bites" },
       description: { fa: "چیزهای ساده و دوست‌داشتنی برای شروع روز.", en: "Easy favourites for a slower morning." },
       items: [
@@ -90,6 +99,7 @@ window.CAFE_CONTENT = {
     },
     {
       id: "desserts",
+      icon: "assets/category-icons/desserts.svg",
       name: { fa: "کیک و شیرینی", en: "Cake & sweets" },
       description: { fa: "هر روز تازه؛ مناسب یک فنجان قهوه.", en: "Baked fresh, made for a coffee break." },
       items: [

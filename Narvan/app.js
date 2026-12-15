@@ -1,11 +1,14 @@
-const PALETTE = {
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
+const LIGHT_PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
 };
-Object.entries(PALETTE).forEach(function (entry) {
-  document.documentElement.style.setProperty("--" + entry[0], entry[1]);
-});
-
+const DARK_PALETTE = {
+  cream: "#151412", paper: "#211f1c", ink: "#f4eee6", muted: "#bcb1a3",
+  coffee: "#e3b27e", accent: "#e5b982", line: "#453d34", sage: "#2c302b"
+};
+let PALETTE = LIGHT_PALETTE;
 const COPY = {
   fa: {
     menu: "منوی دیجیتال", menuIntro: "با خیال راحت انتخاب کن.", search: "جست‌وجو در منو",
@@ -21,7 +24,7 @@ const COPY = {
     toman: "تومان", items: "آیتم",
     note: "این فهرست فقط برای یادآوری انتخاب‌هاست.", imageTitle: "سفارش کافه نارون",
     navMenu: "منو", navAddress: "آدرس", navContact: "تماس", navOrder: "سفارش",
-    navLabel: "راهبری اصلی", decrease: "کم کردن", increase: "اضافه کردن",
+    navLabel: "راهبری اصلی", decrease: "کم کردن", increase: "اضافه کردن", switchToDark: "فعال کردن تم تیره", switchToLight: "فعال کردن تم روشن",
     addressFallback: "نشانی را در content.js وارد کنید", hoursFallback: "ساعات کاری را وارد کنید",
     mapTitle: "نقشه موقعیت کافه", categoriesLabel: "دسته‌بندی منو"
   },
@@ -39,7 +42,7 @@ const COPY = {
     toman: "Toman", items: "items",
     note: "This list is a handy reminder of your choices.", imageTitle: "Narvan Café order",
     navMenu: "Menu", navAddress: "Address", navContact: "Contact", navOrder: "Order",
-    navLabel: "Main navigation", decrease: "Decrease quantity", increase: "Increase quantity",
+    navLabel: "Main navigation", decrease: "Decrease quantity", increase: "Increase quantity", switchToDark: "Switch to dark theme", switchToLight: "Switch to light theme",
     addressFallback: "Add the address in content.js", hoursFallback: "Add opening hours",
     mapTitle: "Café location map", categoriesLabel: "Menu categories"
   }
@@ -53,12 +56,19 @@ const ICON = {
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>',
   arrow: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>'
 };
+const SOCIAL_ICONS = {
+  instagram: '<svg class="social-inline-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C5.829 0 5.556 0.01 4.703 0.048C3.85 0.088 3.269 0.222 2.76 0.42C2.22584 0.620326 1.74214 0.935398 1.343 1.343C0.935398 1.74214 0.620326 2.22584 0.42 2.76C0.222 3.268 0.087 3.85 0.048 4.7C0.01 5.555 0 5.827 0 8.001C0 10.173 0.01 10.445 0.048 11.298C0.088 12.15 0.222 12.731 0.42 13.24C0.625 13.766 0.898 14.212 1.343 14.657C1.787 15.102 2.233 15.376 2.759 15.58C3.269 15.778 3.849 15.913 4.701 15.952C5.555 15.99 5.827 16 8 16C10.173 16 10.444 15.99 11.298 15.952C12.149 15.912 12.732 15.778 13.241 15.58C13.7748 15.3795 14.2581 15.0645 14.657 14.657C15.102 14.212 15.375 13.766 15.58 13.24C15.777 12.731 15.912 12.15 15.952 11.298C15.99 10.445 16 10.173 16 8C16 5.827 15.99 5.555 15.952 4.701C15.912 3.85 15.777 3.268 15.58 2.76C15.3797 2.22584 15.0646 1.74214 14.657 1.343C14.2579 0.935398 13.7742 0.620326 13.24 0.42C12.73 0.222 12.148 0.087 11.297 0.048C10.443 0.01 10.172 0 7.998 0H8ZM7.283 1.442H8.001C10.137 1.442 10.39 1.449 11.233 1.488C12.013 1.523 12.437 1.654 12.719 1.763C13.092 1.908 13.359 2.082 13.639 2.362C13.919 2.642 14.092 2.908 14.237 3.282C14.347 3.563 14.477 3.987 14.512 4.767C14.551 5.61 14.559 5.863 14.559 7.998C14.559 10.133 14.551 10.387 14.512 11.23C14.477 12.01 14.346 12.433 14.237 12.715C14.1078 13.0619 13.9032 13.3758 13.638 13.634C13.358 13.914 13.092 14.087 12.718 14.232C12.438 14.342 12.014 14.472 11.233 14.508C10.39 14.546 10.137 14.555 8.001 14.555C5.865 14.555 5.611 14.546 4.768 14.508C3.988 14.472 3.565 14.342 3.283 14.232C2.93583 14.1033 2.6216 13.899 2.363 13.634C2.09727 13.3756 1.89233 13.0614 1.763 12.714C1.654 12.433 1.523 12.009 1.488 11.229C1.45 10.386 1.442 10.133 1.442 7.996C1.442 5.859 1.45 5.608 1.488 4.765C1.524 3.985 1.654 3.561 1.764 3.279C1.909 2.906 2.083 2.639 2.363 2.359C2.643 2.079 2.909 1.906 3.283 1.761C3.565 1.651 3.988 1.521 4.768 1.485C5.506 1.451 5.792 1.441 7.283 1.44V1.442ZM12.271 2.77C12.1449 2.77 12.0201 2.79483 11.9036 2.84308C11.7872 2.89132 11.6813 2.96203 11.5922 3.05118C11.503 3.14032 11.4323 3.24615 11.3841 3.36262C11.3358 3.4791 11.311 3.60393 11.311 3.73C11.311 3.85607 11.3358 3.9809 11.3841 4.09738C11.4323 4.21385 11.503 4.31968 11.5922 4.40882C11.6813 4.49797 11.7872 4.56868 11.9036 4.61692C12.0201 4.66517 12.1449 4.69 12.271 4.69C12.5256 4.69 12.7698 4.58886 12.9498 4.40882C13.1299 4.22879 13.231 3.98461 13.231 3.73C13.231 3.47539 13.1299 3.23121 12.9498 3.05118C12.7698 2.87114 12.5256 2.77 12.271 2.77ZM8.001 3.892C7.45607 3.8835 6.91489 3.98349 6.40898 4.18614C5.90306 4.3888 5.44251 4.69007 5.05415 5.07242C4.66579 5.45478 4.35736 5.91057 4.14684 6.41326C3.93632 6.91595 3.8279 7.4555 3.8279 8.0005C3.8279 8.5455 3.93632 9.08505 4.14684 9.58774C4.35736 10.0904 4.66579 10.5462 5.05415 10.9286C5.44251 11.3109 5.90306 11.6122 6.40898 11.8149C6.91489 12.0175 7.45607 12.1175 8.001 12.109C9.07954 12.0922 10.1082 11.6519 10.865 10.8833C11.6217 10.1146 12.0459 9.07917 12.0459 8.0005C12.0459 6.92183 11.6217 5.88641 10.865 5.11775C10.1082 4.34909 9.07954 3.90883 8.001 3.892ZM8.001 5.333C8.35124 5.333 8.69804 5.40198 9.02162 5.53601C9.34519 5.67004 9.6392 5.86649 9.88685 6.11415C10.1345 6.3618 10.331 6.65581 10.465 6.97938C10.599 7.30296 10.668 7.64976 10.668 8C10.668 8.35023 10.599 8.69704 10.465 9.02062C10.331 9.34419 10.1345 9.6382 9.88685 9.88585C9.6392 10.1335 9.34519 10.33 9.02162 10.464C8.69804 10.598 8.35124 10.667 8.001 10.667C7.29367 10.667 6.61531 10.386 6.11515 9.88585C5.61499 9.38569 5.334 8.70733 5.334 8C5.334 7.29267 5.61499 6.61431 6.11515 6.11415C6.61531 5.61399 7.29367 5.333 8.001 5.333Z" fill="currentColor"/></svg>',
+  whatsapp: '<svg class="social-inline-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.601 2.32606C12.8676 1.58555 11.9941 0.998501 11.0314 0.599149C10.0688 0.199797 9.03621 -0.00386082 7.994 5.54251e-05C3.627 5.54251e-05 0.068 3.55806 0.064 7.92606C0.064 9.32506 0.43 10.6861 1.121 11.8911L0 16.0001L4.204 14.8981C5.36649 15.5323 6.66975 15.8641 7.994 15.8631H7.998C12.366 15.8631 15.924 12.3051 15.928 7.93306C15.9289 6.89112 15.7237 5.85929 15.3241 4.897C14.9246 3.9347 14.3396 3.06095 13.601 2.32606ZM7.994 14.5211C6.81318 14.5201 5.65422 14.2024 4.638 13.6011L4.398 13.4571L1.904 14.1111L2.57 11.6781L2.414 11.4271C1.75381 10.3774 1.40465 9.16208 1.407 7.92206C1.407 4.29606 4.364 1.33806 7.998 1.33806C8.86374 1.3365 9.72123 1.50633 10.521 1.83775C11.3208 2.16916 12.0471 2.65562 12.658 3.26906C13.2709 3.8802 13.7568 4.6066 14.0877 5.40638C14.4186 6.20617 14.5879 7.06352 14.586 7.92906C14.582 11.5681 11.625 14.5211 7.994 14.5211ZM11.609 9.58706C11.412 9.48806 10.439 9.00906 10.256 8.94106C10.074 8.87606 9.941 8.84206 9.811 9.04006C9.678 9.23705 9.298 9.68606 9.184 9.81505C9.07 9.94806 8.952 9.96305 8.754 9.86506C8.557 9.76505 7.918 9.55706 7.162 8.88006C6.572 8.35506 6.177 7.70506 6.059 7.50806C5.945 7.31006 6.048 7.20406 6.147 7.10506C6.234 7.01706 6.344 6.87305 6.443 6.75906C6.543 6.64506 6.576 6.56106 6.641 6.42906C6.706 6.29506 6.675 6.18106 6.626 6.08206C6.576 5.98306 6.181 5.00606 6.014 4.61206C5.854 4.22306 5.691 4.27706 5.569 4.27206C5.455 4.26506 5.322 4.26506 5.189 4.26506C5.08857 4.26761 4.98976 4.29087 4.89873 4.33337C4.80771 4.37587 4.72643 4.4367 4.66 4.51206C4.478 4.71006 3.969 5.18906 3.969 6.16606C3.969 7.14305 4.679 8.08206 4.779 8.21506C4.877 8.34806 6.173 10.3471 8.162 11.2071C8.632 11.4121 9.002 11.5331 9.291 11.6251C9.766 11.7771 10.195 11.7541 10.537 11.7051C10.917 11.6471 11.708 11.2251 11.875 10.7621C12.039 10.2981 12.039 9.90206 11.989 9.81906C11.94 9.73506 11.807 9.68606 11.609 9.58706Z" fill="currentColor"/></svg>'
+};
 const $ = function (selector, parent) { return (parent || document).querySelector(selector); };
 const $$ = function (selector, parent) { return Array.from((parent || document).querySelectorAll(selector)); };
 const CART_KEY = "narvan-cafe-order-v1";
 let content = window.CAFE_CONTENT || {};
 let view = "menu";
 let language = "fa";
+const THEME_KEY = "narvan-cafe-theme-v1";
+let theme = "light";
+try { theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (_) {}
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
 window.scrollTo(0, 0);
 let query = "";
@@ -78,6 +88,27 @@ function t(value) {
   return value && (value[language] || value.fa || value.en) || "";
 }
 function c(key) { return COPY[language][key] || COPY.fa[key] || ""; }
+function applyTheme() {
+  const root = document.documentElement;
+  PALETTE = theme === "dark" ? DARK_PALETTE : LIGHT_PALETTE;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  Object.entries(PALETTE).forEach(function (entry) {
+    root.style.setProperty("--" + entry[0], entry[1]);
+  });
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = PALETTE.cream;
+}
+function updateThemeToggle() {
+  const button = document.getElementById("theme-toggle");
+  if (!button) return;
+  const label = c(theme === "dark" ? "switchToLight" : "switchToDark");
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.innerHTML = theme === "dark"
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>';
+}
 function esc(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
@@ -89,6 +120,11 @@ function allItems() {
   }, []);
 }
 function findItem(id) { return allItems().find(function (item) { return item.id === id; }); }
+function categoryIconImage(category, className) {
+  if (!category || !category.icon) return "";
+  return '<img class="' + className + '" src="' + esc(category.icon) + '" alt="" aria-hidden="true">';
+}
+
 function qty(id) { return Math.max(0, Number(cart[id]) || 0); }
 function countAll() { return Object.values(cart).reduce(function (sum, n) { return sum + Math.max(0, Number(n) || 0); }, 0); }
 function totalPrice() {
@@ -110,6 +146,7 @@ function hasEnglish() {
 function render() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+  updateThemeToggle();
   $("#brand-name").textContent = t(content.brand && content.brand.name) || "نام کافه";
   $("#brand-kicker").textContent = t(content.brand && content.brand.tagline);
   $("#brand-logo").src = content.brand && content.brand.logo || "assets/logo.svg";
@@ -148,7 +185,7 @@ function renderMenu() {
   const chips = cats.map(function (cat) {
     return '<a class="category-chip' + (cat.id === activeCategoryId ? " is-selected" : "") +
       '" href="#category-' + esc(cat.id) + '" data-category-link data-category-id="' + esc(cat.id) +
-      '" aria-current="' + (cat.id === activeCategoryId ? "true" : "false") + '">' + esc(t(cat.name)) + "</a>";
+      '" aria-current="' + (cat.id === activeCategoryId ? "true" : "false") + '">' + categoryIconImage(cat, "category-icon") + "<span>" + esc(t(cat.name)) + "</span></a>";
   }).join("");
   const switcher = hasEnglish()
     ? '<button class="language-switch" type="button" data-language-switch aria-label="' +
@@ -188,7 +225,7 @@ function renderResults() {
   target.innerHTML = cats.map(function (group) {
     const cat = group.category;
     return '<section class="category-section" id="category-' + esc(cat.id) + '" aria-labelledby="heading-' + esc(cat.id) +
-      '"><div class="category-heading"><div><h3 id="heading-' + esc(cat.id) + '">' + esc(t(cat.name)) + "</h3>" +
+      '"><div class="category-heading"><div><h3 id="heading-' + esc(cat.id) + '">' + categoryIconImage(cat, "category-icon") + "<span>" + esc(t(cat.name)) + "</span></h3>" +
       (t(cat.description) ? "<p>" + esc(t(cat.description)) + "</p>" : "") +
       '</div><span class="category-count">' + group.visible.length.toLocaleString(language === "fa" ? "fa-IR" : "en-US", { minimumIntegerDigits: 2, useGrouping: false }) + "</span></div>" +
       '<div class="item-list">' + group.visible.map(menuItem).join("") + "</div></section>";
@@ -320,7 +357,7 @@ function renderContact() {
     return '<a class="social-link" href="' + esc(social.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(t(social.label) || social.platform) + '"><span class="social-icon">' +
       (social.platform === "instagram" || social.platform === "whatsapp"
-        ? '<img src="assets/' + esc(social.platform) + '.svg" alt="" aria-hidden="true">'
+        ? SOCIAL_ICONS[social.platform]
         : (ICON[social.platform] || ICON.arrow)) + "</span><span>" + esc(t(social.label) || social.platform) + "</span>" + ICON.arrow + "</a>";
   }).join("");
   $("#view-root").innerHTML = '<section class="page-section contact-page" aria-labelledby="page-title"><div class="contact-brand">' +
@@ -341,7 +378,7 @@ function renderContact() {
 function renderOrder() {
   const chosen = allItems().filter(function (item) { return qty(item.id) > 0; });
   const rows = chosen.map(function (item) {
-    return '<article class="order-item"><div class="order-item-icon">' + ICON.coffee +
+    return '<article class="order-item"><div class="order-item-icon">' + (categoryIconImage(item.category, "cart-category-icon") || ICON.coffee) +
       '</div><div class="order-item-copy"><h3>' + esc(t(item.name)) + "</h3><p>" + money(item.priceToman) +
       ' <span class="multiply">× ' + qty(item.id).toLocaleString(language === "fa" ? "fa-IR" : "en-US") + '</span></p></div><strong class="order-item-sum">' +
       money(item.priceToman * qty(item.id)) + '</strong><div class="quantity-control order-quantity">' +
@@ -472,6 +509,12 @@ function loadSheet(endpoint) {
   });
 }
 
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  theme = theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  applyTheme();
+  render();
+});
 $$(".nav-item").forEach(function (button) {
   button.addEventListener("click", function () { view = button.dataset.view; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 });
@@ -520,6 +563,7 @@ window.addEventListener("scrollend", finishProgrammaticCategoryJump, { passive: 
 
 (async function start() {
   language = "fa";
+  applyTheme();
   if (content.sheetEndpoint) {
     try {
       const remote = await loadSheet(content.sheetEndpoint);
