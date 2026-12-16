@@ -1,3 +1,5 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const LIGHT_PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -59,6 +61,10 @@ const SOCIAL_ICONS = {
   whatsapp: '<svg class="social-inline-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.601 2.32606C12.8676 1.58555 11.9941 0.998501 11.0314 0.599149C10.0688 0.199797 9.03621 -0.00386082 7.994 5.54251e-05C3.627 5.54251e-05 0.068 3.55806 0.064 7.92606C0.064 9.32506 0.43 10.6861 1.121 11.8911L0 16.0001L4.204 14.8981C5.36649 15.5323 6.66975 15.8641 7.994 15.8631H7.998C12.366 15.8631 15.924 12.3051 15.928 7.93306C15.9289 6.89112 15.7237 5.85929 15.3241 4.897C14.9246 3.9347 14.3396 3.06095 13.601 2.32606ZM7.994 14.5211C6.81318 14.5201 5.65422 14.2024 4.638 13.6011L4.398 13.4571L1.904 14.1111L2.57 11.6781L2.414 11.4271C1.75381 10.3774 1.40465 9.16208 1.407 7.92206C1.407 4.29606 4.364 1.33806 7.998 1.33806C8.86374 1.3365 9.72123 1.50633 10.521 1.83775C11.3208 2.16916 12.0471 2.65562 12.658 3.26906C13.2709 3.8802 13.7568 4.6066 14.0877 5.40638C14.4186 6.20617 14.5879 7.06352 14.586 7.92906C14.582 11.5681 11.625 14.5211 7.994 14.5211ZM11.609 9.58706C11.412 9.48806 10.439 9.00906 10.256 8.94106C10.074 8.87606 9.941 8.84206 9.811 9.04006C9.678 9.23705 9.298 9.68606 9.184 9.81505C9.07 9.94806 8.952 9.96305 8.754 9.86506C8.557 9.76505 7.918 9.55706 7.162 8.88006C6.572 8.35506 6.177 7.70506 6.059 7.50806C5.945 7.31006 6.048 7.20406 6.147 7.10506C6.234 7.01706 6.344 6.87305 6.443 6.75906C6.543 6.64506 6.576 6.56106 6.641 6.42906C6.706 6.29506 6.675 6.18106 6.626 6.08206C6.576 5.98306 6.181 5.00606 6.014 4.61206C5.854 4.22306 5.691 4.27706 5.569 4.27206C5.455 4.26506 5.322 4.26506 5.189 4.26506C5.08857 4.26761 4.98976 4.29087 4.89873 4.33337C4.80771 4.37587 4.72643 4.4367 4.66 4.51206C4.478 4.71006 3.969 5.18906 3.969 6.16606C3.969 7.14305 4.679 8.08206 4.779 8.21506C4.877 8.34806 6.173 10.3471 8.162 11.2071C8.632 11.4121 9.002 11.5331 9.291 11.6251C9.766 11.7771 10.195 11.7541 10.537 11.7051C10.917 11.6471 11.708 11.2251 11.875 10.7621C12.039 10.2981 12.039 9.90206 11.989 9.81906C11.94 9.73506 11.807 9.68606 11.609 9.58706Z" fill="currentColor"/></svg>'
 };
 const CATEGORY_ICON_SVGS = {"assets/category-icons/breakfast.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20V10a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v10H5Z\"/><path d=\"M8 20v-6a4 4 0 0 1 8 0v6\"/><circle cx=\"12\" cy=\"14\" r=\"1\"/></svg>","assets/category-icons/brew.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 5h12l-3 7H9L6 5Z\"/><path d=\"M8.2 9h7.6M9 12v3.5a3 3 0 0 0 6 0V12M8 20h8\"/></svg>","assets/category-icons/cold-drinks.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 7h12l-1.5 13h-9L6 7Z\"/><path d=\"m11 3 5 4M9 10l2 2m3 1 2 2\"/></svg>","assets/category-icons/desserts.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 10-7 6 7v6H4v-6Z\"/><path d=\"M4 13h16M8 19v-3m4 3v-3m4 3v-3\"/><circle cx=\"14.5\" cy=\"7.5\" r=\"1.2\"/></svg>","assets/category-icons/espresso.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 10h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5Z\"/><path d=\"M16 11h1a2.5 2.5 0 1 1 0 5h-2\"/><path d=\"M8 7c1-.8 1-1.6 0-2.5M12 7c1-.8 1-1.6 0-2.5\"/></svg>","assets/category-icons/milk-coffee.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 10h12v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-5Z\"/><path d=\"M16.5 11h1a2.5 2.5 0 1 1 0 5h-1.5\"/><path d=\"M10.5 12c-.8 1-1.4 1.7-1.4 2.4a1.4 1.4 0 0 0 2.8 0c0-.7-.6-1.4-1.4-2.4Z\"/></svg>","assets/category-icons/tea.svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 11h12v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-4Z\"/><path d=\"M16.5 12h1a2 2 0 1 1 0 4h-1\"/><path d=\"M10 3v5m0-1 2-2m-2 2L8 5\"/></svg>"};
+const CATEGORY_ICON_BY_ID = {
+  // Add a Google Sheets category id here to assign it a built-in icon.
+  // Example: "new-category": "assets/category-icons/brew.svg"
+};
 const $ = function (selector, parent) { return (parent || document).querySelector(selector); };
 const $$ = function (selector, parent) { return Array.from((parent || document).querySelectorAll(selector)); };
 const CART_KEY = "narvan-cafe-order-v1";
@@ -570,7 +576,21 @@ window.addEventListener("scrollend", finishProgrammaticCategoryJump, { passive: 
   if (content.sheetEndpoint) {
     try {
       const remote = await loadSheet(content.sheetEndpoint);
-      if (remote && Array.isArray(remote.categories)) content = remote;
+      if (remote && Array.isArray(remote.categories)) {
+        const localCategories = Array.isArray(content.categories) ? content.categories : [];
+        const localById = new Map(localCategories.map(function (category) {
+          return [String(category.id), category];
+        }));
+        const categories = remote.categories.map(function (category) {
+          const id = String(category && category.id || "");
+          const local = localById.get(id);
+          const icon = Object.prototype.hasOwnProperty.call(CATEGORY_ICON_BY_ID, id)
+            ? CATEGORY_ICON_BY_ID[id]
+            : (local && local.icon) || "";
+          return Object.assign({}, local || {}, category || {}, { icon: icon });
+        });
+        content = Object.assign({}, content, { categories: categories });
+      }
     } catch (error) { console.warn("Using content.js because Sheets could not be loaded.", error); }
   }
   render();
