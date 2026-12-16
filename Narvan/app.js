@@ -1,5 +1,3 @@
-// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
-// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const LIGHT_PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
