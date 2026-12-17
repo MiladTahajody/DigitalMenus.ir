@@ -70,8 +70,8 @@ let content = window.CAFE_CONTENT || {};
 let view = "menu";
 let language = "fa";
 const THEME_KEY = "narvan-cafe-theme-v1";
-let theme = "light";
-try { theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (_) {}
+let theme = "dark";
+try { theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "dark"; } catch (_) {}
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
 window.scrollTo(0, 0);
 let query = "";
