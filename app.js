@@ -1,6 +1,16 @@
 'use strict';
 const allProjects = [
   {
+    nameEn:  'Narvan',
+    nameFa:  'نارون',
+    descEn:  '● Dark & Light Themes</br>● English & Persian Languages</br>● Lightweight & Comprehensive Menu</br>● Easy and fast navigation and search</br>● Menu | Location | Contact | Order Cart',
+    descFa:  '● تم دارک و لایت</br>● زبان فارسی و انگلیسی</br>● جایگزین سایت سبک و جامع</br>● ناوبری و جستجوی آسان و سریع</br>● منو | لوکیشن | تماس | سبد سفارش',
+    menuUrl:  'https://digitalmenus.ir/Narvan/',
+    logoSrc:  'logo/Narvan Logo.svg',
+    videoSrc: 'https://www.youtube.com/embed/zK3aROvHmN0?autoplay=0&cc_load_policy=0&controls=1&playsinline=1',
+    videoSrcAparat: 'https://www.aparat.com/video/video/embed/videohash/gud9882/vt/frame?titleShow=false'
+  },
+  {
     nameEn:  'Neon',
     nameFa:  'نئون',
     descEn:  '● Six Colorful Styles</br>● Easy Navigations</br>● Image & Text Layouts</br>● Multi Language Support</br>● Interactive Item Selection',
