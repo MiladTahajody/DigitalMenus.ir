@@ -1,3 +1,5 @@
+// پالت رنگی: کدها را متناسب با هویت کافه تغییر دهید.
+// ۰۱۲۳۴۵۶۷۸۹ نمونه اعداد فارسی 
 const LIGHT_PALETTE = {
   cream: "#f5f0e7", paper: "#fffcf6", ink: "#30271f", muted: "#8a7b6b",
   coffee: "#6f4a35", accent: "#b4825d", line: "#e7dfd3", sage: "#e7ebe1"
@@ -69,9 +71,17 @@ const CART_KEY = "narvan-cafe-order-v1";
 let content = window.CAFE_CONTENT || {};
 let view = "menu";
 let language = "fa";
+const LANGUAGE_KEY = "narvan-cafe-language-v1";
 const THEME_KEY = "narvan-cafe-theme-v1";
 let theme = "dark";
-try { theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "dark"; } catch (_) {}
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+} catch (_) {}
+try {
+  const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+  if (savedLanguage === "fa" || savedLanguage === "en") language = savedLanguage;
+} catch (_) {}
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
 window.scrollTo(0, 0);
 let query = "";
@@ -536,6 +546,7 @@ $("#view-root").addEventListener("input", function (event) {
 $("#view-root").addEventListener("click", function (event) {
   if (event.target.closest("[data-language-switch]")) {
     language = language === "fa" ? "en" : "fa";
+    try { localStorage.setItem(LANGUAGE_KEY, language); } catch (_) {}
     render(); return;
   }
   const add = event.target.closest("[data-add]");
@@ -569,7 +580,6 @@ window.addEventListener("scroll", scheduleCategoryScrollSync, { passive: true })
 window.addEventListener("scrollend", finishProgrammaticCategoryJump, { passive: true });
 
 (async function start() {
-  language = "fa";
   applyTheme();
   if (content.sheetEndpoint) {
     try {
